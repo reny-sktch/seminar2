@@ -114,28 +114,90 @@
             list-style: none;
             padding: 0;
             margin: 0 0 40px 0;
+            display: grid;
+            gap: 16px;
         }
 
-        .feature-list li {
-            position: relative;
-            padding-left: 28px;
-            margin-bottom: 16px;
-            font-size: 1.05rem;
-            color: #444;
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 18px 20px;
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--primary-color);
+            border-radius: 12px;
+            background: linear-gradient(135deg, #fbfdff 0%, #f7fbff 100%);
+            box-shadow: 0 4px 12px rgba(91, 143, 216, 0.06);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .feature-list li::before {
-            content: '✓';
-            position: absolute;
-            left: 0;
-            top: 2px;
-            color: var(--primary-color);
-            font-weight: bold;
+        .feature-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(91, 143, 216, 0.1);
+        }
+
+        .feature-icon {
+            flex-shrink: 0;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), #8eb8e8);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            box-shadow: 0 4px 10px rgba(91, 143, 216, 0.2);
+        }
+
+        .feature-body {
+            flex: 1;
+        }
+
+        .feature-title {
+            font-weight: 700;
+            color: #1f3348;
+            margin-bottom: 6px;
+            font-size: 1.02rem;
+        }
+
+        .feature-desc {
+            font-size: 1rem;
+            color: #4e5a66;
+            line-height: 1.7;
+        }
+
+        .feature-desc .strong-text {
+            color: #1f3348;
         }
 
         .strong-text {
             font-weight: 700;
             color: #111;
+        }
+
+        .priority-note {
+            margin: 0 0 20px 0;
+            padding: 12px 16px;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #eef6ff 0%, #f9fcff 100%);
+            border: 1px solid var(--border-color);
+            color: #35506e;
+            font-size: 0.98rem;
+        }
+
+        .priority-pill {
+            display: inline-block;
+            margin-right: 8px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: var(--primary-color);
+            color: white;
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 0.04em;
         }
 
         .options-grid {
@@ -162,6 +224,25 @@
             box-shadow: 0 15px 30px rgba(91, 143, 216, 0.12);
             transform: translateY(-5px);
             border-color: #b8d4f6;
+        }
+
+        .option-card:first-child {
+            border: 2px solid var(--primary-color);
+            background: linear-gradient(135deg, #ffffff 0%, #f7fbff 100%);
+            box-shadow: 0 14px 30px rgba(91, 143, 216, 0.16);
+            transform: translateY(-3px);
+        }
+
+        .option-card:first-child h3 {
+            color: #2f5f9b;
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+
+        .option-card:first-child .option-badge {
+            background: #f0f7ff;
+            color: #2f5f9b;
+            border: 1px solid #cfe0f7;
         }
 
         .option-card h3 {
@@ -248,6 +329,29 @@
             font-size: 1.05rem;
         }
 
+        .ceo-role-block {
+            margin-top: 8px;
+            padding: 10px 12px;
+            border-left: 4px solid var(--primary-color);
+            background: linear-gradient(90deg, #f2f8ff 0%, #f8fbff 100%);
+            border-radius: 8px;
+            color: #425668;
+            line-height: 1.7;
+            box-shadow: inset 0 0 0 1px rgba(91, 143, 216, 0.08);
+        }
+
+        .ceo-role-label {
+            display: inline-block;
+            margin-bottom: 4px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: var(--primary-color);
+            color: white;
+            font-weight: 800;
+            font-size: 0.82rem;
+            letter-spacing: 0.03em;
+        }
+
         @media (max-width: 768px) {
             .container {
                 padding: 30px 20px;
@@ -273,14 +377,39 @@
     </div>
     
     <ul class="feature-list">
-        <li><span class="strong-text">Startup Lab의 역할 및 성과 확산:</span> 연 2회 공모를 통해 성장성 높은 스타트업을 기 선발·육성(기수별 약 15개사)하고 있으나, 임직원 대상 홍보 부족으로 사내 인식 제고 필요.</li>
-        <li><span class="strong-text">현업 부서 참여 유인 강화:</span> 스타트업의 PoC 추진 시 정부 지원금을 연계하여, 이를 <span class="strong-text">현업 부서의 프로젝트 예산으로 활용할 수 있는 간접적 재정 절감 효과(ROI)</span>를 적극적으로 알림으로써 자발적 참여 유도.</li>
-        <li><span class="strong-text">온라인 플랫폼 활성화:</span> 2025년 6월 론칭하여 운영 중인 스타트업 협업 매칭 플랫폼 <span class="strong-text" style="color:var(--primary-color)">'SKTCH(스케치)'</span>의 인지도를 제고하고 온라인 기반의 상시 매칭 프로세스 구축.</li>
-        <li><span class="strong-text">최고경영자(CEO) 동력 확보:</span> CEO가 참여하는 사내외 행사를 기획함으로써 오픈이노베이션에 대한 최고경영진의 강력한 의지를 표명하고 전사적인 참여 붐업 유도.</li>
+        <li class="feature-item">
+            <span class="feature-icon">01</span>
+            <div class="feature-body">
+                <div class="feature-title">Startup Lab의 역할 및 성과 확산</div>
+                <div class="feature-desc">연 2회 공모를 통해 성장성 높은 스타트업을 기 선발·육성(기수별 약 15개사)하고 있으나, 임직원 대상 홍보 부족으로 사내 인식 제고가 필요합니다.</div>
+            </div>
+        </li>
+        <li class="feature-item">
+            <span class="feature-icon">02</span>
+            <div class="feature-body">
+                <div class="feature-title">현업 부서 참여 유인 강화</div>
+                <div class="feature-desc">스타트업의 PoC 추진 시 정부 지원금을 연계하여, 이를 <span class="strong-text">현업 부서의 프로젝트 예산으로 활용할 수 있는 간접적 재정 절감 효과(ROI)</span>로 알림으로써 자발적 참여를 유도합니다.</div>
+            </div>
+        </li>
+        <li class="feature-item">
+            <span class="feature-icon">03</span>
+            <div class="feature-body">
+                <div class="feature-title">온라인 플랫폼 활성화</div>
+                <div class="feature-desc">2025년 6월 론칭하여 운영 중인 스타트업 협업 매칭 플랫폼 <span class="strong-text" style="color:var(--primary-color)">'SKTCH(스케치)'</span>의 인지도를 제고하고, 온라인 기반의 상시 매칭 프로세스를 구축합니다.</div>
+            </div>
+        </li>
+        <li class="feature-item">
+            <span class="feature-icon">04</span>
+            <div class="feature-body">
+                <div class="feature-title">최고경영자(CEO) 동력 확보</div>
+                <div class="feature-desc">CEO가 참여하는 사내외 행사를 기획함으로써 오픈이노베이션에 대한 최고경영진의 강력한 의지를 표명하고 전사적인 참여 붐업을 유도합니다.</div>
+            </div>
+        </li>
     </ul>
 
     <h2>2. 추진 내용 (사내 밋업 3대 Option)</h2>
-    <p style="margin-bottom: 25px; color: #555;">행사의 목적과 타깃에 따라 최고경영자의 메시지를 가장 효과적으로 전달할 수 있는 밋업 형태를 제안합니다.</p>
+    <p style="margin-bottom: 10px; color: #555;">행사의 목적과 타깃에 따라 최고경영자의 메시지를 가장 효과적으로 전달할 수 있는 밋업 형태를 제안합니다.</p>
+    <p class="priority-note"><span class="priority-pill">Priority</span>본 제안은 <strong>Option A</strong>를 중심에 두고, Option B와 C는 보완적 대안으로 함께 제시합니다.</p>
 
     <div class="options-grid">
         <!-- Option A -->
@@ -345,7 +474,10 @@
                 <td style="color: var(--primary-color); font-weight: bold;">"ESG 현장 속으로,<br>CEO가 간다"</td>
                 <td>
                     • 스타트업의 ESG 기술이 현업 부서와 만나 실제 인프라(친환경 기지국 등)에 적용되는 현장 방문.<br>
-                    • <strong>역할:</strong> 기술 시연 참관, 스타트업 및 현업 실무자 격려(커피차 지원 등), 현장 중심 ESG 경영 메시지 전파.
+                    <div class="ceo-role-block">
+                        <span class="ceo-role-label">CEO 역할</span><br>
+                        기술 시연 참관, 스타트업 및 현업 실무자 격려(커피차 지원 등), 현장 중심 ESG 경영 메시지 전파.
+                    </div>
                 </td>
             </tr>
             <tr>
@@ -353,7 +485,10 @@
                 <td style="color: var(--primary-color); font-weight: bold;">"SKT가 선택한<br>ESG 스타트업의 미래"</td>
                 <td>
                     • 선발 스타트업의 성과 발표 및 외부 VC, 언론을 초청하는 대규모 대외 홍보 행사.<br>
-                    • <strong>역할:</strong> Welcome Speech(상생 및 ESG 생태계 조성 선언), 데모데이 부스 라운딩 및 스타트업 격려.
+                    <div class="ceo-role-block">
+                        <span class="ceo-role-label">CEO 역할</span><br>
+                        Welcome Speech(상생 및 ESG 생태계 조성 선언), 데모데이 부스 라운딩 및 스타트업 격려.
+                    </div>
                 </td>
             </tr>
             <tr>
@@ -361,7 +496,10 @@
                 <td style="color: var(--primary-color); font-weight: bold;">"AI 컴퍼니 SKT,<br>혁신의 심장을 켜다"</td>
                 <td>
                     • AI 분야 유망 스타트업과의 본격적인 사내 AI Transformation 협업을 공표하는 선포식.<br>
-                    • <strong>역할:</strong> 'SKTCH with AI' 오프닝 세레모니 터치버튼 참여, Keynote 발표("AI 피라미드 전략과 스타트업 생태계 결합").
+                    <div class="ceo-role-block">
+                        <span class="ceo-role-label">CEO 역할</span><br>
+                        'SKTCH with AI' 오프닝 세레모니 터치버튼 참여, Keynote 발표("AI 피라미드 전략과 스타트업 생태계 결합").
+                    </div>
                 </td>
             </tr>
         </tbody>
